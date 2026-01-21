@@ -24,8 +24,17 @@
                         @forelse($transaction as $item)
                             <tr>
                                 <td class="border px-6 py-4">{{ $item->id }}</td>
-                                <td class="border px-6 py-4 ">{{ $item->food->name }}</td>
-                                <td class="border px-6 py-4 ">{{ $item->user->name }}</td>
+
+                                <!-- Pengecekan null untuk food -->
+                                <td class="border px-6 py-4">
+                                    {{ $item->food ? $item->food->name : 'No Food' }}
+                                </td>
+
+                                <!-- Pengecekan null untuk user -->
+                                <td class="border px-6 py-4">
+                                    {{ $item->user ? $item->user->name : 'No User' }}
+                                </td>
+
                                 <td class="border px-6 py-4">{{ $item->quantity }}</td>
                                 <td class="border px-6 py-4">{{ number_format($item->total) }}</td>
                                 <td class="border px-6 py-4">{{ $item->status }}</td>

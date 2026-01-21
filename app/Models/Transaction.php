@@ -24,15 +24,27 @@ class Transaction extends Model
         'payment_url'
     ];
 
-    public function food()
-    {
-        return $this->hasOne(Food::class,'id','food_id');
-    }
+    // public function food()
+    // {
+    //     return $this->hasOne(Food::class,'id','food_id');
+    // }
 
-    public function user()
-    {
-        return $this->hasOne(User::class,'id','user_id');
-    }
+    // public function user()
+    // {
+    //     return $this->hasOne(User::class,'id','user_id');
+    // }
+
+    // Transaction.php
+public function food()
+{
+    return $this->belongsTo(Food::class, 'food_id', 'id');
+}
+
+public function user()
+{
+    return $this->belongsTo(User::class, 'user_id', 'id');
+}
+
 
     public function getCreatedAtAttribute($created_at)
     {
